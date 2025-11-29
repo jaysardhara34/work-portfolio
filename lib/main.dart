@@ -1,5 +1,7 @@
 import 'dart:html' as html; // Web specific
-import 'package:flutter/foundation.dart'; // kIsWeb mate
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart'; // kIsWeb check
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,7 +17,7 @@ class BwPortfolioApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "HIREN'S PORTFOLIO",
+      title: "JAY SARDHARA'S PORTFOLIO",
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: Colors.black,
         textTheme: GoogleFonts.spaceGroteskTextTheme(
@@ -40,85 +42,156 @@ class _MouseHomePageState extends State<MouseHomePage> {
   // Keys for scrolling
   final GlobalKey _homeKey = GlobalKey();
   final GlobalKey _skillsKey = GlobalKey();
+  final GlobalKey _servicesKey = GlobalKey();
+  final GlobalKey _experienceKey = GlobalKey();
   final GlobalKey _workKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
-  // Skill Selection
+  // State Variables
   int _selectedSkillIndex = 0;
+  bool _showAllProjects = false;
 
-  // Skills Data
-  final List<Map<String, String>> mySkills = [
+  // --- DATA SECTIONS ---
+
+  final List<Map<String, String>> myExperience = [
     {
-      "name": "Flutter",
-      "detail": "Expert in building high-performance, cross-platform mobile and web applications using Flutter framework with complex UI animations."
+      "year": "2024 - Present",
+      "role": "Senior Flutter Developer",
+      "company": "Fablead Developers Technolab",
+      "desc":
+          "Leading a team of developers, building scalable apps using Clean Architecture.",
     },
     {
-      "name": "Dart",
-      "detail": "Deep understanding of Dart language concepts including asynchronous programming, null safety, and object-oriented principles."
+      "year": "2022 - 2024",
+      "role": "Mobile App Developer",
+      "company": "Fablead Developers Technolab",
+      "desc":
+          "Developed 10+ mobile applications for startups, focusing on UI/UX and Firebase integration.",
     },
     {
-      "name": "Firebase",
-      "detail": "Proficient in Firestore, Realtime Database, Cloud Functions, Authentication, and Push Notifications setup."
-    },
-    {
-      "name": "REST API",
-      "detail": "Experienced in integrating complex RESTful APIs, handling JSON serialization, and managing error states efficiently."
-    },
-    {
-      "name": "GetX / Bloc",
-      "detail": "Strong command over state management solutions like GetX for simple apps and BLoC/Cubit for scalable enterprise applications."
-    },
-    {
-      "name": "Git & GitHub",
-      "detail": "Proficient in version control, branching strategies, pull requests, and resolving merge conflicts in team environments."
-    },
-    {
-      "name": "Google Maps",
-      "detail": "Experience integrating Google Maps API, custom markers, polyline tracking, and location-based services."
-    },
-    {
-      "name": "Payment Gateways",
-      "detail": "Implemented secure payment processing using Stripe, Razorpay, and other local payment gateway providers."
+      "year": "2021 - 2022",
+      "role": "Junior Developer",
+      "company": "Fablead Developers Technolab",
+      "desc":
+          "Started journey with Flutter, worked on bug fixing and API integration.",
     },
   ];
 
-  // Projects Data
+  final List<Map<String, dynamic>> myServices = [
+    {
+      "title": "Mobile App Dev",
+      "icon": Icons.phone_android,
+      "desc": "Building high-quality iOS & Android apps.",
+    },
+    {
+      "title": "Web Development",
+      "icon": Icons.web,
+      "desc": "Responsive web applications using Flutter Web.",
+    },
+    {
+      "title": "UI/UX Design",
+      "icon": Icons.design_services,
+      "desc":
+          "Converting Figma, Photoshop or any designs into pixel-perfect code.",
+    },
+    {
+      "title": "Backend Integration",
+      "icon": Icons.cloud_sync,
+      "desc": "Seamless integration with Firebase & APIs.",
+    },
+  ];
+
+  final List<Map<String, String>> mySkills = [
+    {
+      "name": "Flutter",
+      "detail":
+          "Expert in building high-performance, cross-platform mobile and web applications using Flutter framework with complex UI animations.",
+    },
+    {
+      "name": "Dart",
+      "detail":
+          "Deep understanding of Dart language concepts including asynchronous programming, null safety, and object-oriented principles.",
+    },
+    {
+      "name": "Firebase",
+      "detail":
+          "Proficient in Firestore, Realtime Database, Cloud Functions, Authentication, and Push Notifications setup.",
+    },
+    {
+      "name": "GetX / Hive",
+      "detail":
+          "Strong command over state management solutions like GetX for simple apps and Hive for complex enterprise applications.",
+    },
+    {
+      "name": "Git & GitHub",
+      "detail":
+          "Proficient in version control, branching strategies, pull requests, and resolving merge conflicts in team environments.",
+    },
+    {
+      "name": "Google Maps",
+      "detail":
+          "Experience integrating Google Maps API, custom markers, polyline tracking, and location-based services.",
+    },
+    {
+      "name": "Payment Gateways",
+      "detail":
+          "Implemented secure payment processing using Stripe, Razorpay, and other local payment gateway providers.",
+    },
+    {
+      "name": "Figma / Photoshop",
+      "detail":
+          "Designed high-fidelity user interfaces, wireframes, and interactive prototypes to visualize application flow and user experience.",
+    },
+  ];
+
   final List<Map<String, String>> myProjects = [
     {
       "number": "01",
-      "title": "E-Commerce App",
-      "desc": "A complete shopping app with payment gateway integration.",
-      "image": "https://images.unsplash.com/photo-1592503254549-d83d24a4dfab?q=80&w=1032&auto=format&fit=crop",
-      "link": "https://github.com/HirenChandaliya/gyan.git",
-      "ios": "https://apps.apple.com/app-link",
-      "android": "https://play.google.com/store/apps",
+      "title": "Bellissemo App",
+      "desc":
+          "A comprehensive e-commerce platform featuring dynamic product catalogs and multi-product views. Includes seamless selling capabilities and secure payment gateway integration.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/bsmapp.png",
     },
     {
       "number": "02",
-      "title": "Wavee Ai",
-      "desc": "Wavee AI is a secure, AI-powered social and service platform.",
-      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
-      "link": "https://github.com/HirenChandaliya/gyan.git",
-      "ios": "https://apps.apple.com/in/app/wavee-ai/id6747960891",
-      "android": "https://play.google.com/store/apps/details?id=com.wavee.community&hl=en_IN",
+      "title": "The Advice Center",
+      "desc":
+          "A specialized CRM solution with deep Zoho integration. tailored for advisory services. Features custom subscription management and precise tracking for monthly advice timing.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/crm.png",
     },
     {
       "number": "03",
-      "title": "Wavee Concierge",
-      "desc": "Empowers your front desk to streamline daily operations.",
-      "image": "https://cdn.prod.website-files.com/68a80407f668ec1af2d50c35/68b750355ce12b54500af5d9_shutterstock_2441452587.jpg",
-      "link": "https://github.com/HirenChandaliya/gyan.git",
-      "ios": "https://apps.apple.com/app-link",
-      "android": "https://play.google.com/store/apps/details?id=com.pets.wavee&hl=en_IN",
+      "title": "E-Bike App",
+      "desc":
+          "An end-to-end electric bike rental platform built from scratch. Features real-time availability tracking, payment integration, and smart geofencing for custom ride and parking zones.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/E-bike.png",
     },
     {
       "number": "04",
-      "title": "Wavee Pet",
-      "desc": "Wavee Pets is the ultimate platform for pet lovers.",
-      "image": "https://cdn.prod.website-files.com/68e7cc1eb18069b17c9cd8e7/68e7e3baf19e226cf4cd117c_Pet-Life.jpg",
-      "link": "https://github.com/HirenChandaliya/gyan.git",
-      "ios": "https://apps.apple.com/us/app/wavee-pet/id6746203457",
-      "android": "https://play.google.com/store/apps/details?id=com.pets.wavee&hl=en_IN",
+      "title": "Nova Blaze",
+      "desc":
+          "An advanced fitness tracking application integrated with Google Maps. Offers real-time run monitoring, accurate calorie counting, and precision pace analysis.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/nova.png",
+    },
+    {
+      "number": "05",
+      "title": "Tedungal App",
+      "desc":
+          "A curated lifestyle service marketplace. Allows users to easily book home and personal services, ranging from beauty treatments to AC maintenance and room service.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/tedungal.png",
+    },
+    {
+      "number": "06",
+      "title": "Art Gallery App",
+      "desc":
+          "A digital hub for art enthusiasts to discover gallery events and competitions. Features interactive location mapping for venues and a seamless RSVP management system.",
+      "image":
+          "https://raw.githubusercontent.com/jaysardhara34/onlinepics/refs/heads/main/art.png",
     },
   ];
 
@@ -148,6 +221,11 @@ class _MouseHomePageState extends State<MouseHomePage> {
     final isMobile = width < 800;
     const showEffects = true;
 
+    // Logic for View All
+    final visibleProjects = _showAllProjects
+        ? myProjects
+        : myProjects.take(3).toList();
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: MouseRegion(
@@ -176,7 +254,9 @@ class _MouseHomePageState extends State<MouseHomePage> {
                     gradient: RadialGradient(
                       center: Alignment(
                         (_mousePos.dx / width) * 2 - 1,
-                        (_mousePos.dy / MediaQuery.of(context).size.height) * 2 - 1,
+                        (_mousePos.dy / MediaQuery.of(context).size.height) *
+                                2 -
+                            1,
                       ),
                       radius: 0.8,
                       colors: [Colors.white.withOpacity(0.15), Colors.black],
@@ -185,39 +265,40 @@ class _MouseHomePageState extends State<MouseHomePage> {
                   ),
                 ),
 
-              // 2. Main Layout (Column with Fixed Header)
+              // 2. Main Layout
               Column(
                 children: [
                   // --- FIXED HEADER ---
                   Container(
                     width: double.infinity,
                     color: Colors.black.withOpacity(0.9),
-                    padding: EdgeInsets.symmetric(horizontal: isMobile ? 20 : 50, vertical: 20),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 20 : 50,
+                      vertical: 20,
+                    ),
                     child: _buildHeader(isMobile),
                   ),
 
                   // --- SCROLLABLE CONTENT ---
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: EdgeInsets.only(
-                        top: 50,
-                      ),
+                      padding: const EdgeInsets.only(top: 50),
                       child: Column(
                         children: [
-
-                          // CONTENT CONTAINER (Intro, Stats, Skills, Work)
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: isMobile ? 20 : 50),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isMobile ? 20 : 50,
+                            ),
                             constraints: const BoxConstraints(maxWidth: 1000),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-
                                 // Intro Section
                                 Container(
                                   key: _homeKey,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "HELLO, I AM",
@@ -229,7 +310,7 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                       ),
                                       const SizedBox(height: 10),
                                       Text(
-                                        "HIREN\nCHANDALIYA",
+                                        "JAY\nSARDHARA",
                                         style: TextStyle(
                                           fontSize: isMobile ? 40 : 90,
                                           fontWeight: FontWeight.w900,
@@ -250,10 +331,12 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                       ),
                                       const SizedBox(height: 40),
                                       Text(
-                                        "I create high-performance apps and websites using Flutter.\nCheck out my latest work below.",
+                                        "I build high-performance, cross-platform apps and websites using Flutter. With a strong foundation in Figma and Photoshop, I bridge the gap between design and development to deliver pixel-perfect user experiences.\n\nCheck out my latest work below.",
+                                        textAlign: TextAlign.center,
                                         style: TextStyle(
                                           fontSize: isMobile ? 16 : 18,
                                           color: Colors.grey,
+                                          height: 1.5,
                                         ),
                                       ),
                                     ],
@@ -267,7 +350,7 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                   spacing: 40,
                                   runSpacing: 20,
                                   children: [
-                                    _buildStatItem("3+", "YEARS EXP."),
+                                    _buildStatItem("3.5+", "YEARS EXP."),
                                     _buildStatItem("20+", "PROJECTS DONE"),
                                     _buildStatItem("15+", "HAPPY CLIENTS"),
                                   ],
@@ -279,7 +362,8 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                 Container(
                                   key: _skillsKey,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Divider(color: Colors.white24),
                                       const SizedBox(height: 50),
@@ -292,23 +376,27 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                         ),
                                       ),
                                       const SizedBox(height: 30),
-
-                                      // Skill Chips
                                       Wrap(
                                         spacing: 15,
                                         runSpacing: 15,
-                                        children: List.generate(mySkills.length, (index) {
-                                          return _buildInteractiveSkillItem(index);
-                                        }),
+                                        children: List.generate(
+                                          mySkills.length,
+                                          (index) {
+                                            return _buildInteractiveSkillItem(
+                                              index,
+                                            );
+                                          },
+                                        ),
                                       ),
-
                                       const SizedBox(height: 30),
-
-                                      // Skill Detail Box
                                       AnimatedSwitcher(
-                                        duration: const Duration(milliseconds: 300),
+                                        duration: const Duration(
+                                          milliseconds: 300,
+                                        ),
                                         child: Container(
-                                          key: ValueKey<int>(_selectedSkillIndex),
+                                          key: ValueKey<int>(
+                                            _selectedSkillIndex,
+                                          ),
                                           width: double.infinity,
                                           padding: const EdgeInsets.all(25),
                                           decoration: BoxDecoration(
@@ -316,11 +404,16 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                               color: Colors.white,
                                               width: 1,
                                             ),
-                                            borderRadius: BorderRadius.circular(15),
-                                            color: Colors.white.withOpacity(0.05),
+                                            borderRadius: BorderRadius.circular(
+                                              15,
+                                            ),
+                                            color: Colors.white.withOpacity(
+                                              0.05,
+                                            ),
                                           ),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 mySkills[_selectedSkillIndex]['name']!,
@@ -343,22 +436,100 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                           ),
                                         ),
                                       ),
-
-                                      const SizedBox(height: 50),
                                     ],
                                   ),
                                 ),
 
-                                // Work Section Title
+                                const SizedBox(height: 100),
+
+                                // --- SERVICES SECTION ---
                                 Container(
-                                  key: _workKey,
+                                  key: _servicesKey,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Divider(color: Colors.white24),
                                       const SizedBox(height: 50),
                                       Text(
-                                        "SELECTED WORK / GITHUB REPOS",
+                                        "WHAT I OFFER",
+                                        style: TextStyle(
+                                          fontSize: isMobile ? 12 : 14,
+                                          letterSpacing: 2,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 30),
+                                      GridView.builder(
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: isMobile ? 1 : 2,
+                                              crossAxisSpacing: 20,
+                                              mainAxisSpacing: 20,
+                                              childAspectRatio: isMobile
+                                                  ? 1.5
+                                                  : 1.8,
+                                            ),
+                                        itemCount: myServices.length,
+                                        itemBuilder: (context, index) =>
+                                            ServiceCard(
+                                              title: myServices[index]['title'],
+                                              desc: myServices[index]['desc'],
+                                              icon: myServices[index]['icon'],
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(height: 100),
+
+                                // --- EXPERIENCE SECTION ---
+                                Container(
+                                  key: _experienceKey,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Divider(color: Colors.white24),
+                                      const SizedBox(height: 50),
+                                      Text(
+                                        "MY EXPERIENCE",
+                                        style: TextStyle(
+                                          fontSize: isMobile ? 12 : 14,
+                                          letterSpacing: 2,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 30),
+                                      ...myExperience.map((exp) {
+                                        return ExperienceCard(
+                                          year: exp['year']!,
+                                          role: exp['role']!,
+                                          company: exp['company']!,
+                                          desc: exp['desc']!,
+                                        );
+                                      }).toList(),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(height: 100),
+
+                                // --- WORK / PROJECTS SECTION ---
+                                Container(
+                                  key: _workKey,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Divider(color: Colors.white24),
+                                      const SizedBox(height: 50),
+                                      Text(
+                                        "MY RECENT WORK",
                                         style: TextStyle(
                                           fontSize: isMobile ? 12 : 14,
                                           letterSpacing: 2,
@@ -370,37 +541,76 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                   ),
                                 ),
 
-                                // Projects
-                                ...myProjects.map((project) {
+                                // Projects Loop
+                                ...visibleProjects.map((project) {
                                   return Padding(
                                     padding: const EdgeInsets.only(bottom: 80),
                                     child: _buildProjectItem(isMobile, project),
                                   );
                                 }).toList(),
+
+                                // View All Button
+                                Center(
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        _showAllProjects = !_showAllProjects;
+                                      });
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      side: const BorderSide(
+                                        color: Colors.white,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 40,
+                                        vertical: 20,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      _showAllProjects
+                                          ? "SHOW LESS"
+                                          : "VIEW ALL PROJECTS",
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 1,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 80),
                               ],
                             ),
                           ),
 
                           const SizedBox(height: 50),
 
-                          // --- NEW STYLISH FOOTER ---
+                          // --- FOOTER / CONTACT ---
                           Container(
                             key: _contactKey,
                             width: double.infinity,
-                            // Subtle dark grey background to separate from body
                             color: const Color(0xFF0A0A0A),
                             child: Column(
                               children: [
-                                // Top Border Line
                                 Container(height: 1, color: Colors.white24),
-
                                 Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 80, horizontal: isMobile ? 20 : 50),
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 80,
+                                    horizontal: isMobile ? 20 : 50,
+                                  ),
                                   child: Column(
                                     children: [
                                       const Text(
                                         "Have an idea?",
-                                        style: TextStyle(fontSize: 16, color: Colors.grey, letterSpacing: 1),
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey,
+                                          letterSpacing: 1,
+                                        ),
                                       ),
                                       const SizedBox(height: 15),
                                       Text(
@@ -415,39 +625,177 @@ class _MouseHomePageState extends State<MouseHomePage> {
                                       ),
                                       const SizedBox(height: 40),
 
-                                      // Email Button (Solid White for contrast)
-                                      ElevatedButton(
-                                        onPressed: () => openLink("mailto:hirenpchandaliya@gmail.com"),
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.white,
-                                          foregroundColor: Colors.black,
-                                          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-                                        ),
-                                        child: const Text("hirenpchandaliya@gmail.com", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                                      ),
+                                      // --- FIXED BUTTONS LAYOUT ---
+                                      // Uses Column for mobile to prevent overflow, Row for desktop
+                                      isMobile
+                                          ? Column(
+                                              children: [
+                                                ElevatedButton(
+                                                  onPressed: () => openLink(
+                                                    "tel:+917041648493",
+                                                  ),
+                                                  style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.white,
+                                                    foregroundColor:
+                                                        Colors.black,
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 30,
+                                                          vertical: 20,
+                                                        ),
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            50,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                  child: const Text(
+                                                    "Call Me",
+                                                    style: TextStyle(
+                                                      fontSize: 18,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 20),
+                                                ElevatedButton(
+                                                  onPressed: () => openLink(
+                                                    "mailto:jack.sardhara01@gmail.com",
+                                                  ),
+                                                  style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.white,
+                                                    foregroundColor:
+                                                        Colors.black,
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 30,
+                                                          vertical: 20,
+                                                        ),
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            50,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                  child: const FittedBox(
+                                                    fit: BoxFit.scaleDown,
+                                                    child: Text(
+                                                      "jack.sardhara01@gmail.com",
+                                                      style: TextStyle(
+                                                        fontSize: 18,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          : Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                ElevatedButton(
+                                                  onPressed: () => openLink(
+                                                    "tel:+917041648493",
+                                                  ),
+                                                  style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.white,
+                                                    foregroundColor:
+                                                        Colors.black,
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 40,
+                                                          vertical: 22,
+                                                        ),
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            50,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                  child: const Text(
+                                                    "Call me ",
+                                                    style: TextStyle(
+                                                      fontSize: 18,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 20),
+                                                ElevatedButton(
+                                                  onPressed: () => openLink(
+                                                    "mailto:jack.sardhara01@gmail.com",
+                                                  ),
+                                                  style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.white,
+                                                    foregroundColor:
+                                                        Colors.black,
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 40,
+                                                          vertical: 22,
+                                                        ),
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            50,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                  child: const Text(
+                                                    "jack.sardhara01@gmail.com",
+                                                    style: TextStyle(
+                                                      fontSize: 18,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
 
                                       const SizedBox(height: 60),
-
-                                      // Circular Social Icons
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
                                         children: [
-                                          _buildCircularSocialIcon(Icons.code, "https://github.com/HirenChandaliya"),
+                                          _buildCircularSocialIcon(
+                                            Icons.code,
+                                            "https://github.com/jaysardhara34",
+                                          ),
                                           const SizedBox(width: 20),
-                                          _buildCircularSocialIcon(Icons.link, "https://linkedin.com/"),
+                                          _buildCircularSocialIcon(
+                                            CupertinoIcons.chat_bubble_text,
+                                            "https://wa.me/917041648493", // Opens WhatsApp directly to this number
+                                          ),
                                           const SizedBox(width: 20),
-                                          _buildCircularSocialIcon(Icons.alternate_email, "https://twitter.com/"),
+                                          _buildCircularSocialIcon(
+                                            Icons.link,
+                                            "https://www.linkedin.com/in/jay-sardhara-161804252",
+                                          ),
                                         ],
                                       ),
-
                                       const SizedBox(height: 60),
                                       const Divider(color: Colors.white10),
                                       const SizedBox(height: 30),
-
                                       Text(
-                                        "© 2025 Hiren Chandaliya. All Rights Reserved.",
-                                        style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                                        "© 2025 Jay Sardhara. All Rights Reserved.",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey[700],
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -462,7 +810,7 @@ class _MouseHomePageState extends State<MouseHomePage> {
                 ],
               ),
 
-              // 3. Mouse Pointer (Top Layer)
+              // 3. Mouse Pointer
               if (showEffects)
                 Positioned(
                   left: _mousePos.dx - 20,
@@ -502,9 +850,8 @@ class _MouseHomePageState extends State<MouseHomePage> {
     );
   }
 
-  // --- Widgets ---
+  // --- Helper Widgets ---
 
-  // New Circular Social Icon Helper
   Widget _buildCircularSocialIcon(IconData icon, String url) {
     return InkWell(
       onTap: () => openLink(url),
@@ -523,22 +870,28 @@ class _MouseHomePageState extends State<MouseHomePage> {
   }
 
   Widget _buildHeader(bool isMobile) {
+    List<Widget> navLinks = [
+      _navLink("Home", () => _scrollToSection(_homeKey)),
+      _navLink("Skills", () => _scrollToSection(_skillsKey)),
+      _navLink("Services", () => _scrollToSection(_servicesKey)),
+      _navLink("Experience", () => _scrollToSection(_experienceKey)),
+      _navLink("Work", () => _scrollToSection(_workKey)),
+      _navLink("Contact", () => _scrollToSection(_contactKey)),
+    ];
+
     if (isMobile) {
       return Column(
         children: [
           const Text(
-            "MY PORTFOLIO.",
+            "JS.",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
           const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _navLink("Home", () => _scrollToSection(_homeKey)),
-              _navLink("Skills", () => _scrollToSection(_skillsKey)),
-              _navLink("Work", () => _scrollToSection(_workKey)),
-              _navLink("Contact", () => _scrollToSection(_contactKey)),
-            ],
+          Wrap(
+            spacing: 15,
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
+            children: navLinks,
           ),
         ],
       );
@@ -547,19 +900,18 @@ class _MouseHomePageState extends State<MouseHomePage> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Text(
-            "MY PORTFOLIO.",
+            "JS.",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
           Row(
-            children: [
-              _navLink("Home", () => _scrollToSection(_homeKey)),
-              const SizedBox(width: 30),
-              _navLink("Skills", () => _scrollToSection(_skillsKey)),
-              const SizedBox(width: 30),
-              _navLink("Work", () => _scrollToSection(_workKey)),
-              const SizedBox(width: 30),
-              _navLink("Contact", () => _scrollToSection(_contactKey)),
-            ],
+            children: navLinks
+                .map(
+                  (e) => Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: e,
+                  ),
+                )
+                .toList(),
           ),
         ],
       );
@@ -606,12 +958,12 @@ class _MouseHomePageState extends State<MouseHomePage> {
           color: isSelected ? Colors.white : Colors.white.withOpacity(0.05),
           boxShadow: isSelected
               ? [
-            BoxShadow(
-              color: Colors.white.withOpacity(0.3),
-              blurRadius: 10,
-              spreadRadius: 1,
-            )
-          ]
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.3),
+                    blurRadius: 10,
+                    spreadRadius: 1,
+                  ),
+                ]
               : [],
         ),
         child: Text(
@@ -661,21 +1013,10 @@ class _MouseHomePageState extends State<MouseHomePage> {
             color: Colors.grey[900],
             image: DecorationImage(
               image: NetworkImage(project['image']!),
-              fit: BoxFit.cover,
-              colorFilter: const ColorFilter.mode(
-                Colors.black45,
-                BlendMode.darken,
-              ),
+              fit: BoxFit.contain,
             ),
             border: Border.all(color: Colors.white24),
             borderRadius: BorderRadius.circular(isMobile ? 10 : 0),
-          ),
-          child: Center(
-            child: Icon(
-              Icons.touch_app,
-              color: Colors.white.withOpacity(0.5),
-              size: isMobile ? 30 : 50,
-            ),
           ),
         ),
         const SizedBox(height: 20),
@@ -684,13 +1025,13 @@ class _MouseHomePageState extends State<MouseHomePage> {
           children: [
             isMobile
                 ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: _buildProjectContent(isMobile, project),
-            )
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: _buildProjectContent(isMobile, project),
+                  )
                 : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: _buildProjectContent(isMobile, project),
-            ),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: _buildProjectContent(isMobile, project),
+                  ),
           ],
         ),
       ],
@@ -698,9 +1039,9 @@ class _MouseHomePageState extends State<MouseHomePage> {
   }
 
   List<Widget> _buildProjectContent(
-      bool isMobile,
-      Map<String, String> project,
-      ) {
+    bool isMobile,
+    Map<String, String> project,
+  ) {
     if (isMobile) {
       return [
         Text(
@@ -717,8 +1058,6 @@ class _MouseHomePageState extends State<MouseHomePage> {
           project['desc']!,
           style: const TextStyle(fontSize: 14, color: Colors.grey),
         ),
-        const SizedBox(height: 15),
-        _buildButtonRow(project),
       ];
     } else {
       return [
@@ -743,39 +1082,162 @@ class _MouseHomePageState extends State<MouseHomePage> {
                 project['desc']!,
                 style: const TextStyle(fontSize: 16, color: Colors.grey),
               ),
-              const SizedBox(height: 20),
-              _buildButtonRow(project),
             ],
           ),
         ),
       ];
     }
   }
+}
 
-  Widget _buildButtonRow(Map<String, String> project) {
-    return Wrap(
-      spacing: 15, // Space between buttons
-      runSpacing: 10,
-      children: [
-        if (project['link']!.isNotEmpty)
-          _buildActionButton("Code", Icons.code, project['link']!),
-        if (project['android']!.isNotEmpty)
-          _buildActionButton("Play Store", Icons.android, project['android']!),
-        if (project['ios']!.isNotEmpty)
-          _buildActionButton("App Store", Icons.apple, project['ios']!),
-      ],
+// --- NEW CLASSES ---
+
+class ServiceCard extends StatefulWidget {
+  final String title;
+  final String desc;
+  final IconData icon;
+
+  const ServiceCard({
+    super.key,
+    required this.title,
+    required this.desc,
+    required this.icon,
+  });
+
+  @override
+  State<ServiceCard> createState() => _ServiceCardState();
+}
+
+class _ServiceCardState extends State<ServiceCard> {
+  bool isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => isHovered = true),
+      onExit: (_) => setState(() => isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+          color: isHovered ? Colors.white : Colors.transparent,
+          border: Border.all(color: isHovered ? Colors.white : Colors.white24),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              widget.icon,
+              size: 40,
+              color: isHovered ? Colors.black : Colors.white,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              widget.title,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: isHovered ? Colors.black : Colors.white,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              widget.desc,
+              style: TextStyle(
+                fontSize: 14,
+                color: isHovered ? Colors.grey[800] : Colors.grey,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
+}
 
-  Widget _buildActionButton(String label, IconData icon, String url) {
-    return OutlinedButton.icon(
-      onPressed: () => openLink(url),
-      icon: Icon(icon, size: 18),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        side: const BorderSide(color: Colors.white),
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+class ExperienceCard extends StatefulWidget {
+  final String year;
+  final String role;
+  final String company;
+  final String desc;
+
+  const ExperienceCard({
+    super.key,
+    required this.year,
+    required this.role,
+    required this.company,
+    required this.desc,
+  });
+
+  @override
+  State<ExperienceCard> createState() => _ExperienceCardState();
+}
+
+class _ExperienceCardState extends State<ExperienceCard> {
+  bool isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => isHovered = true),
+      onExit: (_) => setState(() => isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+          color: isHovered ? Colors.white : Colors.transparent,
+          border: Border.all(color: isHovered ? Colors.white : Colors.white24),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.year,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: isHovered ? Colors.black : Colors.white54,
+              ),
+            ),
+            const SizedBox(width: 30),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.role,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: isHovered ? Colors.black : Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    widget.company,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: isHovered ? Colors.grey[800] : Colors.cyanAccent,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.desc,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: isHovered ? Colors.grey[700] : Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
